@@ -1,6 +1,7 @@
 import { StatusCodes } from 'http-status-codes'
 import { test } from '../../fixtures/test.fixture'
-import { ScenarioTypes, TableNames } from '../../utils/enums'
+import { ScenarioTypes } from '../../utils/enums'
+import { TableNames } from '../../utils/database'
 
 test.describe('Upload API Journey Tests @API', () => {
   test('Upload endpoint Bulk Insert returns 200 OK status code', async ({
@@ -15,13 +16,14 @@ test.describe('Upload API Journey Tests @API', () => {
     const response =
       await generationApiStepDefinitions.getRequestToGenerationEndpoint({
         data: {
+          BatchId: await generationApiStepDefinitions.getBatchId(),
           Scenario: scenario?.name,
           RowCount: 10
         }
       })!
     await uploadApiStepDefinitions.getRequestToUploadEndpoint({
       data: {
-        fileName: response.filename,
+        fileName: response.fileName,
         content: response.content
       }
     })
@@ -39,13 +41,14 @@ test.describe('Upload API Journey Tests @API', () => {
     const response =
       await generationApiStepDefinitions.getRequestToGenerationEndpoint({
         data: {
+          BatchId: await generationApiStepDefinitions.getBatchId(),
           Scenario: scenario?.name,
           BusinessKeys: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
         }
       })!
     await uploadApiStepDefinitions.getRequestToUploadEndpoint({
       data: {
-        fileName: response.filename,
+        fileName: response.fileName,
         content: response.content
       }
     })
@@ -71,6 +74,7 @@ test.describe('Upload API Journey Tests @API', () => {
     const response =
       await generationApiStepDefinitions.getRequestToGenerationEndpoint({
         data: {
+          BatchId: await generationApiStepDefinitions.getBatchId(),
           Scenario: scenario?.name,
           RowCount: 10
         }
@@ -78,7 +82,7 @@ test.describe('Upload API Journey Tests @API', () => {
     await uploadApiStepDefinitions.getRequestToUploadEndpoint(
       {
         data: {
-          fileName: response.filename,
+          fileName: response.fileName,
           content: ''
         }
       },
@@ -97,6 +101,7 @@ test.describe('Upload API Journey Tests @API', () => {
     const response =
       await generationApiStepDefinitions.getRequestToGenerationEndpoint({
         data: {
+          BatchId: await generationApiStepDefinitions.getBatchId(),
           Scenario: scenario?.name,
           BusinessKeys: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
         }
@@ -104,7 +109,7 @@ test.describe('Upload API Journey Tests @API', () => {
     await uploadApiStepDefinitions.getRequestToUploadEndpoint(
       {
         data: {
-          fileName: response.filename,
+          fileName: response.fileName,
           content: ''
         }
       },
@@ -123,13 +128,14 @@ test.describe('Upload API Journey Tests @API', () => {
     const response =
       await generationApiStepDefinitions.getRequestToGenerationEndpoint({
         data: {
+          BatchId: await generationApiStepDefinitions.getBatchId(),
           Scenario: scenario?.name,
           RowCount: 10
         }
       })!
     await uploadApiStepDefinitions.getRequestToUploadEndpoint({
       data: {
-        fileName: response.filename,
+        fileName: response.fileName,
         content: response.content
       }
     })
@@ -137,7 +143,7 @@ test.describe('Upload API Journey Tests @API', () => {
     await uploadApiStepDefinitions.getRequestToUploadEndpoint(
       {
         data: {
-          fileName: response.filename,
+          fileName: response.fileName,
           content: response.content
         }
       },
@@ -156,13 +162,14 @@ test.describe('Upload API Journey Tests @API', () => {
     const response =
       await generationApiStepDefinitions.getRequestToGenerationEndpoint({
         data: {
+          BatchId: await generationApiStepDefinitions.getBatchId(),
           Scenario: scenario?.name,
           BusinessKeys: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
         }
       })!
     await uploadApiStepDefinitions.getRequestToUploadEndpoint({
       data: {
-        fileName: response.filename,
+        fileName: response.fileName,
         content: response.content
       }
     })
@@ -170,7 +177,7 @@ test.describe('Upload API Journey Tests @API', () => {
     await uploadApiStepDefinitions.getRequestToUploadEndpoint(
       {
         data: {
-          fileName: response.filename,
+          fileName: response.fileName,
           content: response.content
         }
       },
