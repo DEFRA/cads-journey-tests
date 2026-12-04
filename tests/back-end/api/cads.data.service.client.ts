@@ -1,7 +1,6 @@
 import { StatusCodes } from 'http-status-codes'
 import { BaseClient } from './base.client'
-import { RunStatuses, PromoteTypes } from '../../utils/enums'
-import { EndPoints } from '../../utils/enums'
+import { RunStatuses, PromoteTypes, EndPoints } from '../../utils/enums'
 import { PromoteResponse } from '../../types/responses/promoteResponse.type'
 import { PromoteRunResponse } from '../../types/responses/promoteRunResponse.type'
 
