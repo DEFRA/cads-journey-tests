@@ -123,6 +123,7 @@ export class GraphQLClient extends CadsDataService {
       `File import batch ${groupKey!} timed out after ${timeoutMs}ms`
     )
   }
+
   async getTableRows<TResponseData>(
     endpoint: GraphQLEndpoint,
     query: string,
