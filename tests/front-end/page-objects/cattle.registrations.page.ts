@@ -5,17 +5,16 @@ import { getEnv } from '../../../configs/env'
 
 export class CattleRegistrationsPage extends BasePage {
   public readonly yearDropdown: Locator
-  public readonly monthDropdown: Locator
   public readonly downloadButton: Locator
   public readonly reportDownloadSuccessBanner: Locator
   public readonly requestAnotherReportLink: Locator
+  public readonly checkStatusButton: Locator
 
   constructor(page: Page) {
     super(page)
     const env = getEnv()
     const selectors = getCattleRegistrationSelectors(env)
     this.yearDropdown = page.locator(selectors.yearDropdown)
-    this.monthDropdown = page.locator(selectors.monthDropdown)
     this.downloadButton = page.getByRole('button', {
       name: selectors.downloadButton
     })
@@ -25,5 +24,8 @@ export class CattleRegistrationsPage extends BasePage {
     this.requestAnotherReportLink = page.locator(
       selectors.requestAnotherReportLink
     )
+    this.checkStatusButton = page.getByRole('button', {
+      name: selectors.checkStatusButton
+    })
   }
 }

@@ -119,7 +119,7 @@ start_bridge() {
   fi
 
   # Dedicated compose project so CDS/UI/journey-tests cannot tear bridge down.
-  docker compose -p cads-bridge "${COMPOSE_FILES[@]}" up --build -d
+  docker compose -p cads "${COMPOSE_FILES[@]}" up --build -d
 
   return $?
 }
@@ -127,7 +127,7 @@ start_bridge() {
 stop_bridge() {
   echo "[platform] Stopping bridge..."
   cd "$CADS_BRIDGE_DIR"
-  docker compose -p cads-bridge -f docker-compose.yml down || true
+  docker compose -p cads -f docker-compose.yml down || true
   return $?
 }
 

@@ -5,17 +5,16 @@ import { getCattleImportsSelectors } from './selectors/cattle.imports.selectors'
 
 export class CattleImportsPage extends BasePage {
   public readonly yearDropdown: Locator
-  public readonly monthDropdown: Locator
   public readonly downloadButton: Locator
   public readonly reportDownloadSuccessBanner: Locator
   public readonly requestAnotherReportLink: Locator
+  public readonly checkStatusButton: Locator
 
   constructor(page: Page) {
     super(page)
     const env = getEnv()
     const selectors = getCattleImportsSelectors(env)
     this.yearDropdown = page.locator(selectors.yearDropdown)
-    this.monthDropdown = page.locator(selectors.monthDropdown)
     this.downloadButton = page.getByRole('button', {
       name: selectors.downloadButton
     })
@@ -25,5 +24,8 @@ export class CattleImportsPage extends BasePage {
     this.requestAnotherReportLink = page.locator(
       selectors.requestAnotherReportLink
     )
+    this.checkStatusButton = page.getByRole('button', {
+      name: selectors.checkStatusButton
+    })
   }
 }

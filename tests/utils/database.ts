@@ -2,6 +2,14 @@
 
 import { Client } from 'pg'
 
+export enum CTSTableNames {
+  Locations = 'ct_locations'
+}
+
+export const TableNames = {
+  CTS: CTSTableNames
+} as const
+
 export async function executeQuery(query: string) {
   const client = new Client({
     host: process.env.DB_HOST,
