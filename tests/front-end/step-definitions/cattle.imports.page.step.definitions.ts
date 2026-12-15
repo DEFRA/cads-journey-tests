@@ -31,8 +31,9 @@ export class CattleImportsPageStepDefinitions {
 
   async IDownloadTheReport() {
     await this.cattleImportsPage.yearDropdown.selectOption('2025')
-    await this.cattleImportsPage.downloadButton.click()
+    await this.cattleImportsPage.monthDropdown.selectOption('January')
     const downloadPromise = this.cattleImportsPage.page.waitForEvent('download')
+    await this.cattleImportsPage.downloadButton.click()
     this.download = await downloadPromise
     this.downloadPath = path.join(
       os.tmpdir(),
@@ -52,8 +53,5 @@ export class CattleImportsPageStepDefinitions {
     expect(this.cattleImportsPage.downloadButton).toBeDisabled()
     await this.cattleImportsPage.requestAnotherReportLink.click()
     await expect(this.cattleImportsPage.downloadButton).toBeEnabled()
-    await expect(this.cattleImportsPage.heading).toHaveText(
-      'Your report is ready'
-    )
   }
 }

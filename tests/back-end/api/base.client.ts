@@ -119,7 +119,6 @@ export abstract class BaseClient {
     url: string,
     statusCode: StatusCodes,
     options?: object,
-    params?: { [key: string]: string | number | boolean },
     cognitoAccessToken: boolean = false
   ) {
     const { apiKeyOptions, absoluteUrl } = await this.prepareRemoteRequest(
@@ -129,10 +128,7 @@ export abstract class BaseClient {
     )
     options = apiKeyOptions
     url = absoluteUrl
-    const response = await this.apiContext.post(url, {
-      ...options,
-      ...(params ? { params } : {})
-    })
+    const response = await this.apiContext.post(url, options)
     expect(response.status()).toEqual(statusCode)
     return (await response.json()) as T
   }

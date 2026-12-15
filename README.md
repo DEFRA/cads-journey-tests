@@ -341,11 +341,13 @@ CI uses the script to start:
 
 Then the test suite runs inside Docker.
 
-After the run, CI calls the below to clean up:
+After the run, CI calls:
 
 ```
 ./bin/platform.sh down
 ```
+
+to clean up.
 
 #### CDP Platform
 
