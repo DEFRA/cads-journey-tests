@@ -12,6 +12,7 @@ import { getCadsExternalBucket } from '../../utils/aws'
 export class GenerationApiStepDefinitions {
   private readonly cadsDataService: CadsDataService
   private response?: GenerationResponse
+  private batchId?: number
 
   constructor(apiContext: APIRequestContext) {
     this.cadsDataService = new CadsDataService(apiContext)
@@ -74,5 +75,10 @@ export class GenerationApiStepDefinitions {
       encoding: 'utf-8'
     })
     console.log(`CSV created: ${outputPath}`)
+  }
+
+  async getBatchId() {
+    this.batchId = Math.floor(Math.random() * 99999) + 1
+    return this.batchId
   }
 }
