@@ -3,9 +3,7 @@ export enum EndPoints {
   Locations = '/api/v1/location?',
   Generation = '/api/v1/systemadmin/generation',
   GenerationScenarios = '/api/v1/systemadmin/generation/scenarios',
-  Upload = '/api/v1/test-support/files',
-  Promote = '/api/v1/systemadmin/e2e/promote/',
-  DBAdminCtsImport = '/api/v1/systemadmin/db-admin-cts-import'
+  Upload = '/api/v1/test-support/files'
 }
 
 export enum Queries {
@@ -24,25 +22,15 @@ export enum ScenarioTypes {
   BulkUpdate = 'update'
 }
 
-export enum PromoteTypes {
-  Bulk = 'CtsBulk',
-  Delta = 'CtsDelta'
-}
-
 export enum FileNames {
   Path = 'data/',
   BulkUpload0001 = 'CTSM_CADS_PREP_BULK_00001_001_CT_LOCATIONS_2026-07-28-094638.csv'
 }
 
-export enum RunStatuses {
-  Accepted = 'Accepted',
-  Failed = 'failed',
-  Planning = 'planning',
-  Ready = 'ready',
-  ProcessingBulk = 'processing bulk',
-  BulkCompleted = 'bulk completed',
-  ProcessingErrors = 'processing errors',
-  ErrorsCompleted = 'errors completed',
-  Complete = 'complete',
-  CompleteWithErrors = 'complete with errors'
+export enum CTSTableNames {
+  Locations = 'ct_locations'
 }
+
+export const TableNames = {
+  CTS: CTSTableNames
+} as const

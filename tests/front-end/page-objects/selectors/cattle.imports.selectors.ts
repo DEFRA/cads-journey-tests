@@ -2,47 +2,47 @@ import type { TestEnv } from '../../../../configs/env'
 
 type CattleImportsSelectors = {
   yearDropdown: string
+  monthDropdown: string
   downloadButton: string
   reportDownloadSuccessBanner: string
   requestAnotherReportLink: string
-  checkStatusButton: string
 }
 
 const cattleImportsSelectorsByEnv: Record<TestEnv, CattleImportsSelectors> = {
   docker: {
     yearDropdown: '#year',
-    downloadButton: 'Request report',
+    monthDropdown: '#month',
+    downloadButton: 'Download',
     reportDownloadSuccessBanner: '.govuk-notification-banner--success',
-    requestAnotherReportLink: '.govuk-notification-banner__link',
-    checkStatusButton: 'Check status'
+    requestAnotherReportLink: '.govuk-notification-banner__link'
   },
   local: {
     yearDropdown: '#year',
-    downloadButton: 'Request report',
+    monthDropdown: '#month',
+    downloadButton: 'Download',
     reportDownloadSuccessBanner: '.govuk-notification-banner--success',
-    requestAnotherReportLink: '.govuk-notification-banner__link',
-    checkStatusButton: 'Check status'
+    requestAnotherReportLink: '.govuk-notification-banner__link'
   },
   dev: {
     yearDropdown: '#year',
-    downloadButton: 'Request report',
+    monthDropdown: '#month',
+    downloadButton: 'Download',
     reportDownloadSuccessBanner: '.govuk-notification-banner--success',
-    requestAnotherReportLink: '.govuk-notification-banner__link',
-    checkStatusButton: 'Check status'
+    requestAnotherReportLink: '.govuk-notification-banner__link'
   },
   test: {
     yearDropdown: '#year',
-    downloadButton: 'Request report',
+    monthDropdown: '#month',
+    downloadButton: 'Download',
     reportDownloadSuccessBanner: '.govuk-notification-banner--success',
-    requestAnotherReportLink: '.govuk-notification-banner__link',
-    checkStatusButton: 'Check status'
+    requestAnotherReportLink: '.govuk-notification-banner__link'
   },
   'ext-test': {
     yearDropdown: '#year',
-    downloadButton: 'Request report',
+    monthDropdown: '#month',
+    downloadButton: 'Download',
     reportDownloadSuccessBanner: '.govuk-notification-banner--success',
-    requestAnotherReportLink: '.govuk-notification-banner__link',
-    checkStatusButton: 'Check status'
+    requestAnotherReportLink: '.govuk-notification-banner__link'
   }
 }
 

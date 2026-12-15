@@ -31,8 +31,9 @@ export class CattleDeathsPageStepDefinitions {
 
   async IDownloadTheReport() {
     await this.cattleDeathsPage.yearDropdown.selectOption('2025')
-    await this.cattleDeathsPage.downloadButton.click()
+    await this.cattleDeathsPage.monthDropdown.selectOption('January')
     const downloadPromise = this.cattleDeathsPage.page.waitForEvent('download')
+    await this.cattleDeathsPage.downloadButton.click()
     this.download = await downloadPromise
     this.downloadPath = path.join(
       os.tmpdir(),
@@ -52,8 +53,5 @@ export class CattleDeathsPageStepDefinitions {
     expect(this.cattleDeathsPage.downloadButton).toBeDisabled()
     await this.cattleDeathsPage.requestAnotherReportLink.click()
     await expect(this.cattleDeathsPage.downloadButton).toBeEnabled()
-    await expect(this.cattleDeathsPage.heading).toHaveText(
-      'Your report is ready'
-    )
   }
 }
