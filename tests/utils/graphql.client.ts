@@ -10,9 +10,10 @@ import { StatusCodes } from 'http-status-codes'
 
 export enum fileImportBatchStatuses {
   Pending = 1,
-  Processing = 2,
-  Complete = 3,
-  Failed = 4
+  Transferred = 2,
+  Split = 3,
+  Completed = 4,
+  Failed = 5
 }
 
 export class GraphQLClient extends CadsDataService {
@@ -41,7 +42,7 @@ export class GraphQLClient extends CadsDataService {
           ${where}
         }) {
           nodes {
-            ${options.returnColumns.join('\n')}
+            ${options.returnColumns.join(' \n ')}
           }
         }
       }
@@ -84,26 +85,43 @@ export class GraphQLClient extends CadsDataService {
     const timeoutMs = 120_000
     const intervalMs = 2_000
     let tries = 0
+    let nodesLength = 0
     let groupKey: string
-    while (Date.now() - startTime < timeoutMs) {
-      const response = await this.execute<FileImportBatchResponse>(
+    let response: GraphQLResponse<FileImportBatchResponse>
+    while (Date.now() - startTime < timeoutMs && nodesLength === 0) {
+      response = await this.execute<FileImportBatchResponse>(
         'cads',
         query,
         variables
       )
-      const fileImport = response.data?.cts_transactions.nodes[0]
-      const status = fileImport!.import_status_id as fileImportBatchStatuses
-      groupKey = fileImport!.group_key
+      nodesLength = response!.data?.ctsFileImports.nodes.length || 0
+    }
+    if (response!.data?.ctsFileImports.nodes!.length === 0) {
+      throw new Error('Could not find group key')
+    }
+    while (Date.now() - startTime < timeoutMs) {
+      if (response!.data?.ctsFileImports.nodes[0].importStatusId !== 4) {
+        response = await this.execute<FileImportBatchResponse>(
+          'cads',
+          query,
+          variables
+        )
+      }
+
+      const fileImport = response!.data?.ctsFileImports.nodes[0]
+      const status = fileImport!.importStatusId
+      groupKey = fileImport!.groupKey
 
       console.log(`Batch: ${groupKey} Status: ${status} (Tries: ${tries++})`)
 
       switch (status) {
-        case fileImportBatchStatuses.Complete:
-          return status
-        case fileImportBatchStatuses.Failed:
+        case 4:
+          return fileImportBatchStatuses.Completed
+        case 5:
           throw new Error(`File import batch ${groupKey} failed`)
-        case fileImportBatchStatuses.Pending:
-        case fileImportBatchStatuses.Processing:
+        case 1:
+        case 2:
+        case 3:
           break
 
         default:
@@ -124,7 +142,7 @@ export class GraphQLClient extends CadsDataService {
     )
   }
 
-  async getTableRows<TResponseData>(
+  async getPromotedRows<TResponseData>(
     endpoint: GraphQLEndpoint,
     query: string,
     variables?: Record<string, unknown>

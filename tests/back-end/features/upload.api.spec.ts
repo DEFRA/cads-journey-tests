@@ -2,7 +2,8 @@ import { StatusCodes } from 'http-status-codes'
 import { test } from '../../fixtures/test.fixture'
 import { ScenarioTypes } from '../../utils/enums'
 import { TableNames } from '../../utils/database'
-
+import { UploadApiStepDefinitions } from '../../back-end/step-definitions/upload.api.step.definitions'
+import { request } from '@playwright/test'
 test.describe('Upload API Journey Tests @API', () => {
   test('Upload endpoint Bulk Insert returns 200 OK status code', async ({
     generationApiStepDefinitions,
@@ -28,6 +29,25 @@ test.describe('Upload API Journey Tests @API', () => {
       }
     })
     await uploadApiStepDefinitions.verifyUpload(ScenarioTypes.BulkInsert)
+    const uploadApiStepDefinitionIMportRequestContext =
+      new UploadApiStepDefinitions(
+        await request.newContext({
+          baseURL: process.env.apiURL!
+        })
+      )
+    await uploadApiStepDefinitionIMportRequestContext.waitForFileImportBatchToComplete(
+      response.groupKey
+    )
+    // TODO: Uncomment this when the promote endpoint is implemented
+    /* const uploadApiStepDefinitionsPromoteRequestContext =
+      new UploadApiStepDefinitions(
+        await request.newContext({
+          baseURL: process.env.CADS_CDS_BACKEND_SECURE_BASE_URL!
+        })
+      )  
+    await uploadApiStepDefinitionsPromoteRequestContext.waitForPromotedRowsToComplete(
+      PromoteTypes.Bulk
+    ) */
   })
   test('Upload endpoint Bulk Update returns 200 OK status code', async ({
     generationApiStepDefinitions,

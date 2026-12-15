@@ -45,21 +45,18 @@ export class CattleRegistrationsPageStepDefinitions {
   }
 
   async TheReportDownloadedSuccessfully() {
-    await expect(
-      this.cattleRegistrationsPage.reportDownloadSuccessBanner
-    ).toBeVisible()
+    await expect(this.cattleRegistrationsPage.heading).toHaveText(
+      'Your report is ready'
+    )
     if (!this.downloadPath) {
       throw new Error('Download should be saved in IDownloadTheReport')
     }
     expect(fs.existsSync(this.downloadPath)).toBe(true)
-    expect(this.cattleRegistrationsPage.downloadButton).toBeDisabled()
+    await expect(this.cattleRegistrationsPage.downloadButton).toBeHidden()
     if (this.cattleRegistrationsPage.isCDPEnvironment) {
       await this.cattleRegistrationsPage.page.waitForTimeout(3000)
     }
     await this.cattleRegistrationsPage.requestAnotherReportLink.click()
     await expect(this.cattleRegistrationsPage.downloadButton).toBeEnabled()
-    await expect(this.cattleRegistrationsPage.heading).toHaveText(
-      'Your report is ready'
-    )
   }
 }

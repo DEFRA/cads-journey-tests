@@ -21,9 +21,9 @@ export class CattleDeathsPage extends BasePage {
     this.reportDownloadSuccessBanner = page.locator(
       selectors.reportDownloadSuccessBanner
     )
-    this.requestAnotherReportLink = page.locator(
-      selectors.requestAnotherReportLink
-    )
+    this.requestAnotherReportLink = page.getByRole('link', {
+      name: selectors.requestAnotherReportLink
+    })
     this.checkStatusButton = page.getByRole('button', {
       name: selectors.checkStatusButton
     })

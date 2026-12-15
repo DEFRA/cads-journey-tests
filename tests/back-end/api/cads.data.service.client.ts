@@ -41,16 +41,24 @@ export class CadsDataService extends BaseClient {
     let response: PromoteResponse
     try {
       response = await this.post<PromoteResponse>(
-        EndPoints.Promote,
-        StatusCodes.OK,
-        { type }
+        EndPoints.Promote + type,
+        StatusCodes.ACCEPTED,
+        {
+          data: {
+            deleteSource: false
+          }
+        }
       )
     } catch (error) {
       if (error instanceof Error && error.message.includes('409')) {
         response = await this.post<PromoteResponse>(
-          EndPoints.Promote,
-          StatusCodes.OK,
-          { type }
+          EndPoints.Promote + type,
+          StatusCodes.ACCEPTED,
+          {
+            data: {
+              deleteSource: false
+            }
+          }
         )
       }
       throw new Error(`Promote failed: ${error}`)
@@ -63,7 +71,12 @@ export class CadsDataService extends BaseClient {
       const promoteRunResponse = await this.get<PromoteRunResponse>(
         EndPoints.DBAdminCtsImport,
         StatusCodes.OK,
-        { command: 'runs', args: { correlationId: response.correlationId } }
+        {
+          data: {
+            command: 'runs',
+            args: { correlationId: response.correlationId }
+          }
+        }
       )
 
       switch (promoteRunResponse.result[0].status) {

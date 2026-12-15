@@ -16,14 +16,14 @@ const cattleRegistrationSelectorsByEnv: Record<
     yearDropdown: '#year',
     downloadButton: 'Request report',
     reportDownloadSuccessBanner: '.govuk-notification-banner--success',
-    requestAnotherReportLink: '.govuk-notification-banner__link',
+    requestAnotherReportLink: 'Return to the report form',
     checkStatusButton: 'Check status'
   },
   local: {
     yearDropdown: '#year',
     downloadButton: 'Request report',
     reportDownloadSuccessBanner: '.govuk-notification-banner--success',
-    requestAnotherReportLink: '.govuk-notification-banner__link',
+    requestAnotherReportLink: 'Return to the report form',
     checkStatusButton: 'Check status'
   },
   dev: {
@@ -37,14 +37,14 @@ const cattleRegistrationSelectorsByEnv: Record<
     yearDropdown: '#year',
     downloadButton: 'Request report',
     reportDownloadSuccessBanner: '.govuk-notification-banner--success',
-    requestAnotherReportLink: '.govuk-notification-banner__link',
+    requestAnotherReportLink: 'Return to the report form',
     checkStatusButton: 'Check status'
   },
   'ext-test': {
     yearDropdown: '#year',
     downloadButton: 'Request report',
     reportDownloadSuccessBanner: '.govuk-notification-banner--success',
-    requestAnotherReportLink: '.govuk-notification-banner__link',
+    requestAnotherReportLink: 'Return to the report form',
     checkStatusButton: 'Check status'
   }
 }

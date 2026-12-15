@@ -42,18 +42,15 @@ export class CattleDeathsPageStepDefinitions {
   }
 
   async TheReportDownloadedSuccessfully() {
-    await expect(
-      this.cattleDeathsPage.reportDownloadSuccessBanner
-    ).toBeVisible()
+    await expect(this.cattleDeathsPage.heading).toHaveText(
+      'Your report is ready'
+    )
     if (!this.downloadPath) {
       throw new Error('Download should be saved in IDownloadTheReport')
     }
     expect(fs.existsSync(this.downloadPath)).toBe(true)
-    expect(this.cattleDeathsPage.downloadButton).toBeDisabled()
+    await expect(this.cattleDeathsPage.downloadButton).toBeHidden()
     await this.cattleDeathsPage.requestAnotherReportLink.click()
     await expect(this.cattleDeathsPage.downloadButton).toBeEnabled()
-    await expect(this.cattleDeathsPage.heading).toHaveText(
-      'Your report is ready'
-    )
   }
 }

@@ -14,12 +14,12 @@ export const GraphQLSchema = {
     }
   },
   FileImportBatch: {
-    table: 'cts_transactions',
+    table: 'ctsFileImports',
     columns: {
-      CtsFileImportId: 'cts_file_import_id',
-      FileName: 'file_name',
-      ImportStatusId: 'import_status_id',
-      GroupKey: 'group_key'
+      CtsFileImportId: 'ctsFileImportId',
+      FileName: 'fileName',
+      ImportStatusId: 'importStatusId',
+      GroupKey: 'groupKey'
     }
   }
 } as const
@@ -62,12 +62,12 @@ export interface AnimalSexesResponse {
 }
 
 export interface FileImportBatchResponse {
-  cts_transactions: {
+  ctsFileImports: {
     nodes: {
-      cts_file_import_id: string
-      import_status_id: number
-      file_name: string
-      group_key: string
+      ctsFileImportId: string
+      importStatusId: number
+      fileName: string
+      groupKey: string
     }[]
   }
 }

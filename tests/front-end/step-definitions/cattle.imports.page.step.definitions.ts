@@ -42,18 +42,15 @@ export class CattleImportsPageStepDefinitions {
   }
 
   async TheReportDownloadedSuccessfully() {
-    await expect(
-      this.cattleImportsPage.reportDownloadSuccessBanner
-    ).toBeVisible()
+    await expect(this.cattleImportsPage.heading).toHaveText(
+      'Your report is ready'
+    )
     if (!this.downloadPath) {
       throw new Error('Download should be saved in IDownloadTheReport')
     }
     expect(fs.existsSync(this.downloadPath)).toBe(true)
-    expect(this.cattleImportsPage.downloadButton).toBeDisabled()
+    await expect(this.cattleImportsPage.downloadButton).toBeHidden()
     await this.cattleImportsPage.requestAnotherReportLink.click()
     await expect(this.cattleImportsPage.downloadButton).toBeEnabled()
-    await expect(this.cattleImportsPage.heading).toHaveText(
-      'Your report is ready'
-    )
   }
 }

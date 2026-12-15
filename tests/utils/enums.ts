@@ -4,7 +4,7 @@ export enum EndPoints {
   Generation = '/api/v1/systemadmin/generation',
   GenerationScenarios = '/api/v1/systemadmin/generation/scenarios',
   Upload = '/api/v1/test-support/files',
-  Promote = '/api/v1/systemadmin/e2e/promote/',
+  Promote = '/api/v1/systemadmin/promote/',
   DBAdminCtsImport = '/api/v1/systemadmin/db-admin-cts-import'
 }
 

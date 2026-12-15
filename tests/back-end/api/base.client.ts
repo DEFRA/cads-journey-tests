@@ -133,6 +133,11 @@ export abstract class BaseClient {
       ...options,
       ...(params ? { params } : {})
     })
+    const bodyText = await response.text()
+    await test.step('Response:', async () => {
+      console.info('Response status: ' + response.status())
+      console.info('Response body: ' + bodyText)
+    })
     expect(response.status()).toEqual(statusCode)
     return (await response.json()) as T
   }

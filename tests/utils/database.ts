@@ -3,7 +3,8 @@
 import { Client } from 'pg'
 
 export enum CTSTableNames {
-  Locations = 'ct_locations'
+  Locations = 'ct_locations',
+  File_Imports = 'cts_file_imports'
 }
 
 export const TableNames = {
