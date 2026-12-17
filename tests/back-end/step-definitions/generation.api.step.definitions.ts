@@ -59,11 +59,14 @@ export class GenerationApiStepDefinitions {
     return this.response!
   }
 
+  async getRequestToGenerationDependenciesEndpoint() {}
+
   async verifyResponse() {
     expect(this.response?.fileName).toBeDefined()
     expect(this.response?.groupKey).toBeDefined()
     expect(this.response?.content).toBeDefined()
     expect(this.response?.businessKeys).toBeDefined()
+    expect(this.response?.insertedBusinessKeys).toBeDefined()
   }
 
   async generateCSVFile() {

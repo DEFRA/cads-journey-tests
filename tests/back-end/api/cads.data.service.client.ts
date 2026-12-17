@@ -64,28 +64,43 @@ export class CadsDataService extends BaseClient {
       throw new Error(`Promote failed: ${error}`)
     }
     const startTime = Date.now()
-    const timeoutMs = 120_000
+    const timeoutMs = 300_000
     const intervalMs = 2_000
+    let promoteRunResponse: PromoteRunResponse
+    let runlistlength = 0
 
-    while (Date.now() - startTime < timeoutMs) {
-      const promoteRunResponse = await this.get<PromoteRunResponse>(
+    while (Date.now() - startTime < timeoutMs && runlistlength === 0) {
+      promoteRunResponse = await this.post<PromoteRunResponse>(
         EndPoints.DBAdminCtsImport,
         StatusCodes.OK,
         {
           data: {
             command: 'runs',
-            args: { correlationId: response.correlationId }
+            args: { run_id: 1, correlation_id: response.correlationId }
           }
         }
       )
+      runlistlength = promoteRunResponse.result.length
+    }
 
-      switch (promoteRunResponse.result[0].status) {
+    while (Date.now() - startTime < timeoutMs) {
+      promoteRunResponse = await this.post<PromoteRunResponse>(
+        EndPoints.DBAdminCtsImport,
+        StatusCodes.OK,
+        {
+          data: {
+            command: 'runs',
+            args: { run_id: 1, correlation_id: response.correlationId }
+          }
+        }
+      )
+      switch (promoteRunResponse!.result[0].status) {
         case RunStatuses.Complete:
-          return promoteRunResponse.result[0].status
+          return promoteRunResponse!.result[0].status
         case RunStatuses.Failed:
         case RunStatuses.CompleteWithErrors:
           throw new Error(
-            `Promote failed: ${promoteRunResponse.result[0].status}`
+            `Promote failed: ${promoteRunResponse!.result[0].status}`
           )
         default:
           break

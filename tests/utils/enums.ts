@@ -5,7 +5,8 @@ export enum EndPoints {
   GenerationScenarios = '/api/v1/systemadmin/generation/scenarios',
   Upload = '/api/v1/test-support/files',
   Promote = '/api/v1/systemadmin/promote/',
-  DBAdminCtsImport = '/api/v1/systemadmin/db-admin-cts-import'
+  DBAdminCtsImport = '/api/v1/systemadmin/db-admin-cts-import',
+  GenerationDependencies = '/api/v1/systemadmin/generation/dependencies'
 }
 
 export enum Queries {
@@ -21,7 +22,7 @@ export enum AuthFile {
 
 export enum ScenarioTypes {
   BulkInsert = 'bulk',
-  BulkUpdate = 'update'
+  Delta = 'delta'
 }
 
 export enum PromoteTypes {
@@ -43,6 +44,6 @@ export enum RunStatuses {
   BulkCompleted = 'bulk completed',
   ProcessingErrors = 'processing errors',
   ErrorsCompleted = 'errors completed',
-  Complete = 'complete',
+  Complete = 'bulk complete',
   CompleteWithErrors = 'complete with errors'
 }

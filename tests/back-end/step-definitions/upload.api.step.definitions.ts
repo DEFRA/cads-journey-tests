@@ -48,7 +48,7 @@ export class UploadApiStepDefinitions {
     }
     switch (scenarioType) {
       case ScenarioTypes.BulkInsert:
-      case ScenarioTypes.BulkUpdate:
+      case ScenarioTypes.Delta:
         break
     }
   }

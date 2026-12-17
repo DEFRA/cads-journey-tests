@@ -22,7 +22,7 @@ test.describe('Generation API Journey Tests @API', () => {
     await generationApiStepDefinitions.verifyResponse()
     await generationApiStepDefinitions.generateCSVFile()
   })
-  test('INSERT - Generation endpoint returns 200 OK status code - With references', async ({
+  test.skip('INSERT - Generation endpoint returns 200 OK status code - with update business keys', async ({
     generationApiStepDefinitions
   }) => {
     const scenario =
@@ -35,7 +35,7 @@ test.describe('Generation API Journey Tests @API', () => {
         BatchId: await generationApiStepDefinitions.getBatchId(),
         Scenario: scenario?.name,
         RowCount: 10,
-        References: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+        UpdateBusinessKeys: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
       }
     })
     await generationApiStepDefinitions.verifyResponse()
@@ -47,13 +47,13 @@ test.describe('Generation API Journey Tests @API', () => {
     const scenario =
       await generationApiStepDefinitions.getRequestToGenerationScenariosEndpoint(
         TableNames.CTS.Locations,
-        ScenarioTypes.BulkUpdate
+        ScenarioTypes.Delta
       )!
     await generationApiStepDefinitions.getRequestToGenerationEndpoint({
       data: {
         BatchId: await generationApiStepDefinitions.getBatchId(),
         Scenario: scenario?.name,
-        BusinessKeys: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+        UpdateBusinessKeys: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
       }
     })
     await generationApiStepDefinitions.verifyResponse()

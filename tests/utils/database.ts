@@ -4,6 +4,7 @@ import { Client } from 'pg'
 
 export enum CTSTableNames {
   Locations = 'ct_locations',
+  LocationsIdentifiers = 'ct_location_identifiers',
   File_Imports = 'cts_file_imports'
 }
 
