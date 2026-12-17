@@ -1,7 +1,12 @@
 import { expect, APIRequestContext } from '@playwright/test'
 import { StatusCodes } from 'http-status-codes'
 import { CadsDataService } from '../api/cads.data.service.client'
-import { EndPoints, ScenarioTypes } from '../../utils/enums'
+import {
+  EndPoints,
+  PromoteTypes,
+  ScenarioTypes,
+  RunStatuses
+} from '../../utils/enums'
 import { UploadResponse } from '../../types/responses/uploadResponse.type'
 import { UploadRequest } from '../../types/requests/uploadRequest.type'
 import { getCadsExternalBucket } from '../../utils/aws'
@@ -43,7 +48,7 @@ export class UploadApiStepDefinitions {
     }
     switch (scenarioType) {
       case ScenarioTypes.BulkInsert:
-      case ScenarioTypes.BulkUpdate:
+      case ScenarioTypes.Delta:
         break
     }
   }
@@ -66,6 +71,11 @@ export class UploadApiStepDefinitions {
     const status = await this.graphqlClient.getfileImportBatchStatus(query, {
       groupKey
     })
-    expect(status).toBe(fileImportBatchStatuses.Complete)
+    expect(status).toBe(fileImportBatchStatuses.Completed)
+  }
+
+  async waitForPromotedRowsToComplete(type: PromoteTypes) {
+    const status = await this.cadsDataService.promoteData(type)
+    expect(status).toBe(RunStatuses.Complete)
   }
 }

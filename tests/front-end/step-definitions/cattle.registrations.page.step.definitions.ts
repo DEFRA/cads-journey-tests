@@ -33,10 +33,9 @@ export class CattleRegistrationsPageStepDefinitions {
 
   async IDownloadTheReport() {
     await this.cattleRegistrationsPage.yearDropdown.selectOption('2025')
-    await this.cattleRegistrationsPage.monthDropdown.selectOption('January')
+    await this.cattleRegistrationsPage.downloadButton.click()
     const downloadPromise =
       this.cattleRegistrationsPage.page.waitForEvent('download')
-    await this.cattleRegistrationsPage.downloadButton.click()
     this.download = await downloadPromise
     this.downloadPath = path.join(
       os.tmpdir(),
@@ -46,14 +45,14 @@ export class CattleRegistrationsPageStepDefinitions {
   }
 
   async TheReportDownloadedSuccessfully() {
-    await expect(
-      this.cattleRegistrationsPage.reportDownloadSuccessBanner
-    ).toBeVisible()
+    await expect(this.cattleRegistrationsPage.heading).toHaveText(
+      'Your report is ready'
+    )
     if (!this.downloadPath) {
       throw new Error('Download should be saved in IDownloadTheReport')
     }
     expect(fs.existsSync(this.downloadPath)).toBe(true)
-    expect(this.cattleRegistrationsPage.downloadButton).toBeDisabled()
+    await expect(this.cattleRegistrationsPage.downloadButton).toBeHidden()
     if (this.cattleRegistrationsPage.isCDPEnvironment) {
       await this.cattleRegistrationsPage.page.waitForTimeout(3000)
     }

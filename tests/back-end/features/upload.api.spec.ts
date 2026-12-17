@@ -1,7 +1,9 @@
 import { StatusCodes } from 'http-status-codes'
 import { test } from '../../fixtures/test.fixture'
-import { ScenarioTypes, TableNames } from '../../utils/enums'
-
+import { ScenarioTypes } from '../../utils/enums'
+import { TableNames } from '../../utils/database'
+import { UploadApiStepDefinitions } from '../../back-end/step-definitions/upload.api.step.definitions'
+import { request } from '@playwright/test'
 test.describe('Upload API Journey Tests @API', () => {
   test('Upload endpoint Bulk Insert returns 200 OK status code', async ({
     generationApiStepDefinitions,
@@ -15,6 +17,7 @@ test.describe('Upload API Journey Tests @API', () => {
     const response =
       await generationApiStepDefinitions.getRequestToGenerationEndpoint({
         data: {
+          BatchId: await generationApiStepDefinitions.getBatchId(),
           Scenario: scenario?.name,
           RowCount: 10
         }
@@ -26,6 +29,25 @@ test.describe('Upload API Journey Tests @API', () => {
       }
     })
     await uploadApiStepDefinitions.verifyUpload(ScenarioTypes.BulkInsert)
+    const uploadApiStepDefinitionIMportRequestContext =
+      new UploadApiStepDefinitions(
+        await request.newContext({
+          baseURL: process.env.apiURL!
+        })
+      )
+    await uploadApiStepDefinitionIMportRequestContext.waitForFileImportBatchToComplete(
+      response.groupKey
+    )
+    // TODO: Uncomment this when the promote endpoint is implemented
+    /* const uploadApiStepDefinitionsPromoteRequestContext =
+      new UploadApiStepDefinitions(
+        await request.newContext({
+          baseURL: process.env.CADS_CDS_BACKEND_SECURE_BASE_URL!
+        })
+      )  
+    await uploadApiStepDefinitionsPromoteRequestContext.waitForPromotedRowsToComplete(
+      PromoteTypes.Bulk
+    ) */
   })
   test('Upload endpoint Bulk Update returns 200 OK status code', async ({
     generationApiStepDefinitions,
@@ -34,13 +56,14 @@ test.describe('Upload API Journey Tests @API', () => {
     const scenario =
       await generationApiStepDefinitions.getRequestToGenerationScenariosEndpoint(
         TableNames.CTS.Locations,
-        ScenarioTypes.BulkUpdate
+        ScenarioTypes.Delta
       )!
     const response =
       await generationApiStepDefinitions.getRequestToGenerationEndpoint({
         data: {
+          BatchId: await generationApiStepDefinitions.getBatchId(),
           Scenario: scenario?.name,
-          BusinessKeys: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+          UpdateBusinessKeys: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
         }
       })!
     await uploadApiStepDefinitions.getRequestToUploadEndpoint({
@@ -49,7 +72,7 @@ test.describe('Upload API Journey Tests @API', () => {
         content: response.content
       }
     })
-    await uploadApiStepDefinitions.verifyUpload(ScenarioTypes.BulkUpdate)
+    await uploadApiStepDefinitions.verifyUpload(ScenarioTypes.Delta)
   })
   test('Invalid request - Upload endpoint returns 400 BAD REQUEST status code - incorrect file name format', async ({
     uploadApiStepDefinitions
@@ -71,6 +94,7 @@ test.describe('Upload API Journey Tests @API', () => {
     const response =
       await generationApiStepDefinitions.getRequestToGenerationEndpoint({
         data: {
+          BatchId: await generationApiStepDefinitions.getBatchId(),
           Scenario: scenario?.name,
           RowCount: 10
         }
@@ -92,13 +116,14 @@ test.describe('Upload API Journey Tests @API', () => {
     const scenario =
       await generationApiStepDefinitions.getRequestToGenerationScenariosEndpoint(
         TableNames.CTS.Locations,
-        ScenarioTypes.BulkUpdate
+        ScenarioTypes.Delta
       )!
     const response =
       await generationApiStepDefinitions.getRequestToGenerationEndpoint({
         data: {
+          BatchId: await generationApiStepDefinitions.getBatchId(),
           Scenario: scenario?.name,
-          BusinessKeys: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+          UpdateBusinessKeys: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
         }
       })!
     await uploadApiStepDefinitions.getRequestToUploadEndpoint(
@@ -123,6 +148,7 @@ test.describe('Upload API Journey Tests @API', () => {
     const response =
       await generationApiStepDefinitions.getRequestToGenerationEndpoint({
         data: {
+          BatchId: await generationApiStepDefinitions.getBatchId(),
           Scenario: scenario?.name,
           RowCount: 10
         }
@@ -151,13 +177,14 @@ test.describe('Upload API Journey Tests @API', () => {
     const scenario =
       await generationApiStepDefinitions.getRequestToGenerationScenariosEndpoint(
         TableNames.CTS.Locations,
-        ScenarioTypes.BulkUpdate
+        ScenarioTypes.Delta
       )!
     const response =
       await generationApiStepDefinitions.getRequestToGenerationEndpoint({
         data: {
+          BatchId: await generationApiStepDefinitions.getBatchId(),
           Scenario: scenario?.name,
-          BusinessKeys: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+          UpdateBusinessKeys: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
         }
       })!
     await uploadApiStepDefinitions.getRequestToUploadEndpoint({
@@ -166,7 +193,7 @@ test.describe('Upload API Journey Tests @API', () => {
         content: response.content
       }
     })
-    await uploadApiStepDefinitions.verifyUpload(ScenarioTypes.BulkUpdate)
+    await uploadApiStepDefinitions.verifyUpload(ScenarioTypes.Delta)
     await uploadApiStepDefinitions.getRequestToUploadEndpoint(
       {
         data: {
