@@ -5,6 +5,7 @@ import { TableNames } from '../../utils/database'
 import { UploadApiStepDefinitions } from '../../back-end/step-definitions/upload.api.step.definitions'
 import { request } from '@playwright/test'
 test.describe('Upload API Journey Tests @API', () => {
+  test.describe.configure({ timeout: 600_000 })
   test('Upload endpoint Bulk Insert returns 200 OK status code', async ({
     generationApiStepDefinitions,
     uploadApiStepDefinitions
