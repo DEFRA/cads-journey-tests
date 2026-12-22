@@ -37,7 +37,10 @@ export class CattleDeathsPageStepDefinitions {
       state: 'visible'
     })
     await this.cattleDeathsPage.downloadAsExcelButton.click()
-    const downloadPromise = this.cattleDeathsPage.page.waitForEvent('download')
+    const downloadPromise = this.cattleDeathsPage.page.waitForEvent(
+      'download',
+      { timeout: 30000 }
+    )
     this.download = await downloadPromise
     this.downloadPath = path.join(
       os.tmpdir(),

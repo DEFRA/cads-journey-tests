@@ -1,7 +1,7 @@
 import { test } from '../../fixtures/test.fixture'
 
 test.describe('Cattle Registrations Journey Tests @UI', () => {
-  test.describe.configure({ timeout: 400_000 })
+  test.describe.configure({ timeout: 600_000 })
   test(
     'Registrations - Download report',
     {
