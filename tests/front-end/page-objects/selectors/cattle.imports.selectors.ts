@@ -4,6 +4,7 @@ type CattleImportsSelectors = {
   yearDropdown: string
   monthDropdown: string
   downloadButton: string
+  downloadAsExcelButton: string
   reportDownloadSuccessBanner: string
   requestAnotherReportLink: string
   checkStatusButton: string
@@ -14,6 +15,7 @@ const cattleImportsSelectorsByEnv: Record<TestEnv, CattleImportsSelectors> = {
     yearDropdown: '#year',
     monthDropdown: '#month',
     downloadButton: 'Request report',
+    downloadAsExcelButton: 'Download as Excel (xlsx)',
     reportDownloadSuccessBanner: '.govuk-notification-banner--success',
     requestAnotherReportLink: 'Return to the report form',
     checkStatusButton: 'Check status'
@@ -22,6 +24,7 @@ const cattleImportsSelectorsByEnv: Record<TestEnv, CattleImportsSelectors> = {
     yearDropdown: '#year',
     monthDropdown: '#month',
     downloadButton: 'Request report',
+    downloadAsExcelButton: 'Download as Excel (xlsx)',
     reportDownloadSuccessBanner: '.govuk-notification-banner--success',
     requestAnotherReportLink: 'Return to the report form',
     checkStatusButton: 'Check status'
@@ -30,6 +33,7 @@ const cattleImportsSelectorsByEnv: Record<TestEnv, CattleImportsSelectors> = {
     yearDropdown: '#year',
     monthDropdown: '#month',
     downloadButton: 'Request report',
+    downloadAsExcelButton: 'Download as Excel (xlsx)',
     reportDownloadSuccessBanner: '.govuk-notification-banner--success',
     requestAnotherReportLink: '.govuk-notification-banner__link',
     checkStatusButton: 'Check status'
@@ -38,6 +42,7 @@ const cattleImportsSelectorsByEnv: Record<TestEnv, CattleImportsSelectors> = {
     yearDropdown: '#year',
     monthDropdown: '#month',
     downloadButton: 'Request report',
+    downloadAsExcelButton: 'Download as Excel (xlsx)',
     reportDownloadSuccessBanner: '.govuk-notification-banner--success',
     requestAnotherReportLink: 'Return to the report form',
     checkStatusButton: 'Check status'
@@ -46,6 +51,7 @@ const cattleImportsSelectorsByEnv: Record<TestEnv, CattleImportsSelectors> = {
     yearDropdown: '#year',
     monthDropdown: '#month',
     downloadButton: 'Request report',
+    downloadAsExcelButton: 'Download as Excel (xlsx)',
     reportDownloadSuccessBanner: '.govuk-notification-banner--success',
     requestAnotherReportLink: 'Return to the report form',
     checkStatusButton: 'Check status'

@@ -26,6 +26,7 @@ export class CattleRegistrationsPageStepDefinitions {
   async INaviagteToCattleRegistrationsPage() {
     await this.cattleRegistrationsPage.goto('/')
     await this.homePage.dashboardTab.click()
+    await this.dashboardPage.gbStatsReports.click()
     await this.dashboardPage
       .getReport(REPORT_TITLES.GB_CATTLE_REGISTRATIONS)
       .click()
@@ -34,6 +35,10 @@ export class CattleRegistrationsPageStepDefinitions {
   async IDownloadTheReport() {
     await this.cattleRegistrationsPage.yearDropdown.selectOption('2025')
     await this.cattleRegistrationsPage.downloadButton.click()
+    await this.cattleRegistrationsPage.downloadAsExcelButton.waitFor({
+      state: 'visible'
+    })
+    await this.cattleRegistrationsPage.downloadAsExcelButton.click()
     const downloadPromise =
       this.cattleRegistrationsPage.page.waitForEvent('download')
     this.download = await downloadPromise
@@ -45,9 +50,6 @@ export class CattleRegistrationsPageStepDefinitions {
   }
 
   async TheReportDownloadedSuccessfully() {
-    await expect(this.cattleRegistrationsPage.heading).toHaveText(
-      'Your report is ready'
-    )
     if (!this.downloadPath) {
       throw new Error('Download should be saved in IDownloadTheReport')
     }

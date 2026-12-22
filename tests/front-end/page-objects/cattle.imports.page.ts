@@ -7,6 +7,7 @@ export class CattleImportsPage extends BasePage {
   public readonly yearDropdown: Locator
   public readonly monthDropdown: Locator
   public readonly downloadButton: Locator
+  public readonly downloadAsExcelButton: Locator
   public readonly reportDownloadSuccessBanner: Locator
   public readonly requestAnotherReportLink: Locator
   public readonly checkStatusButton: Locator
@@ -19,6 +20,9 @@ export class CattleImportsPage extends BasePage {
     this.monthDropdown = page.locator(selectors.monthDropdown)
     this.downloadButton = page.getByRole('button', {
       name: selectors.downloadButton
+    })
+    this.downloadAsExcelButton = page.getByRole('button', {
+      name: selectors.downloadAsExcelButton
     })
     this.reportDownloadSuccessBanner = page.locator(
       selectors.reportDownloadSuccessBanner

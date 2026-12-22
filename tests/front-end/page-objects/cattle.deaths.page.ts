@@ -6,6 +6,7 @@ import { getEnv } from '../../../configs/env'
 export class CattleDeathsPage extends BasePage {
   public readonly yearDropdown: Locator
   public readonly downloadButton: Locator
+  public readonly downloadAsExcelButton: Locator
   public readonly reportDownloadSuccessBanner: Locator
   public readonly requestAnotherReportLink: Locator
   public readonly checkStatusButton: Locator
@@ -17,6 +18,9 @@ export class CattleDeathsPage extends BasePage {
     this.yearDropdown = page.locator(selectors.yearDropdown)
     this.downloadButton = page.getByRole('button', {
       name: selectors.downloadButton
+    })
+    this.downloadAsExcelButton = page.getByRole('button', {
+      name: selectors.downloadAsExcelButton
     })
     this.reportDownloadSuccessBanner = page.locator(
       selectors.reportDownloadSuccessBanner

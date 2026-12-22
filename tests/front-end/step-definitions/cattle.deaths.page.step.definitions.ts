@@ -26,12 +26,17 @@ export class CattleDeathsPageStepDefinitions {
   async INaviagteToCattleDeathsPage() {
     await this.cattleDeathsPage.goto('/')
     await this.homePage.dashboardTab.click()
+    await this.dashboardPage.gbStatsReports.click()
     await this.dashboardPage.getReport(REPORT_TITLES.GB_CATTLE_DEATHS).click()
   }
 
   async IDownloadTheReport() {
     await this.cattleDeathsPage.yearDropdown.selectOption('2025')
     await this.cattleDeathsPage.downloadButton.click()
+    await this.cattleDeathsPage.downloadAsExcelButton.waitFor({
+      state: 'visible'
+    })
+    await this.cattleDeathsPage.downloadAsExcelButton.click()
     const downloadPromise = this.cattleDeathsPage.page.waitForEvent('download')
     this.download = await downloadPromise
     this.downloadPath = path.join(
@@ -42,9 +47,6 @@ export class CattleDeathsPageStepDefinitions {
   }
 
   async TheReportDownloadedSuccessfully() {
-    await expect(this.cattleDeathsPage.heading).toHaveText(
-      'Your report is ready'
-    )
     if (!this.downloadPath) {
       throw new Error('Download should be saved in IDownloadTheReport')
     }

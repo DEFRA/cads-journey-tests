@@ -26,12 +26,17 @@ export class CattleImportsPageStepDefinitions {
   async INaviagteToCattleImportsPage() {
     await this.cattleImportsPage.goto('/')
     await this.homePage.dashboardTab.click()
+    await this.dashboardPage.gbStatsReports.click()
     await this.dashboardPage.getReport(REPORT_TITLES.GB_CATTLE_IMPORTS).click()
   }
 
   async IDownloadTheReport() {
     await this.cattleImportsPage.yearDropdown.selectOption('2025')
     await this.cattleImportsPage.downloadButton.click()
+    await this.cattleImportsPage.downloadAsExcelButton.waitFor({
+      state: 'visible'
+    })
+    await this.cattleImportsPage.downloadAsExcelButton.click()
     const downloadPromise = this.cattleImportsPage.page.waitForEvent('download')
     this.download = await downloadPromise
     this.downloadPath = path.join(
@@ -42,9 +47,6 @@ export class CattleImportsPageStepDefinitions {
   }
 
   async TheReportDownloadedSuccessfully() {
-    await expect(this.cattleImportsPage.heading).toHaveText(
-      'Your report is ready'
-    )
     if (!this.downloadPath) {
       throw new Error('Download should be saved in IDownloadTheReport')
     }

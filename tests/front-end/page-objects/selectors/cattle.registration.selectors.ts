@@ -3,6 +3,7 @@ import type { TestEnv } from '../../../../configs/env'
 type CattleRegistrationSelectors = {
   yearDropdown: string
   downloadButton: string
+  downloadAsExcelButton: string
   reportDownloadSuccessBanner: string
   requestAnotherReportLink: string
   checkStatusButton: string
@@ -15,6 +16,7 @@ const cattleRegistrationSelectorsByEnv: Record<
   docker: {
     yearDropdown: '#year',
     downloadButton: 'Request report',
+    downloadAsExcelButton: 'Download as Excel (xlsx)',
     reportDownloadSuccessBanner: '.govuk-notification-banner--success',
     requestAnotherReportLink: 'Return to the report form',
     checkStatusButton: 'Check status'
@@ -22,6 +24,7 @@ const cattleRegistrationSelectorsByEnv: Record<
   local: {
     yearDropdown: '#year',
     downloadButton: 'Request report',
+    downloadAsExcelButton: 'Download as Excel (xlsx)',
     reportDownloadSuccessBanner: '.govuk-notification-banner--success',
     requestAnotherReportLink: 'Return to the report form',
     checkStatusButton: 'Check status'
@@ -29,6 +32,7 @@ const cattleRegistrationSelectorsByEnv: Record<
   dev: {
     yearDropdown: '#year',
     downloadButton: 'Request report',
+    downloadAsExcelButton: 'Download as Excel (xlsx)',
     reportDownloadSuccessBanner: '.govuk-notification-banner--success',
     requestAnotherReportLink: '.govuk-notification-banner__link',
     checkStatusButton: 'Check status'
@@ -36,6 +40,7 @@ const cattleRegistrationSelectorsByEnv: Record<
   test: {
     yearDropdown: '#year',
     downloadButton: 'Request report',
+    downloadAsExcelButton: 'Download as Excel (xlsx)',
     reportDownloadSuccessBanner: '.govuk-notification-banner--success',
     requestAnotherReportLink: 'Return to the report form',
     checkStatusButton: 'Check status'
@@ -43,6 +48,7 @@ const cattleRegistrationSelectorsByEnv: Record<
   'ext-test': {
     yearDropdown: '#year',
     downloadButton: 'Request report',
+    downloadAsExcelButton: 'Download as Excel (xlsx)',
     reportDownloadSuccessBanner: '.govuk-notification-banner--success',
     requestAnotherReportLink: 'Return to the report form',
     checkStatusButton: 'Check status'

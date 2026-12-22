@@ -15,6 +15,9 @@ export class DashboardPage extends BasePage {
   public readonly breadcrumbs: Locator
   public readonly reports: Locator
   public readonly reportTitles: Locator
+  public readonly gbStatsReports: Locator
+  public readonly cadsGbReports: Locator
+  public readonly demoReports: Locator
   constructor(page: Page) {
     super(page)
     const env = getEnv()
@@ -22,6 +25,15 @@ export class DashboardPage extends BasePage {
     this.breadcrumbs = page.locator(selectors.breadcrumbs)
     this.reports = page.locator(selectors.reports)
     this.reportTitles = page.getByTestId(selectors.reportTitles)
+    this.gbStatsReports = page.getByRole('heading', {
+      name: selectors.gbStatsReports
+    })
+    this.cadsGbReports = page.getByRole('heading', {
+      name: selectors.cadsGbReports
+    })
+    this.demoReports = page.getByRole('heading', {
+      name: selectors.demoReports
+    })
   }
 
   public async navigateToDashboardPage() {

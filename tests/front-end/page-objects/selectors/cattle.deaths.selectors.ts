@@ -3,6 +3,7 @@ import type { TestEnv } from '../../../../configs/env'
 type CattleDeathsSelectors = {
   yearDropdown: string
   downloadButton: string
+  downloadAsExcelButton: string
   reportDownloadSuccessBanner: string
   requestAnotherReportLink: string
   checkStatusButton: string
@@ -12,6 +13,7 @@ const cattleDeathsSelectorsByEnv: Record<TestEnv, CattleDeathsSelectors> = {
   docker: {
     yearDropdown: '#year',
     downloadButton: 'Request report',
+    downloadAsExcelButton: 'Download as Excel (xlsx)',
     reportDownloadSuccessBanner: '.govuk-notification-banner--success',
     requestAnotherReportLink: 'Return to the report form',
     checkStatusButton: 'Check status'
@@ -19,6 +21,7 @@ const cattleDeathsSelectorsByEnv: Record<TestEnv, CattleDeathsSelectors> = {
   local: {
     yearDropdown: '#year',
     downloadButton: 'Request report',
+    downloadAsExcelButton: 'Download as Excel (xlsx)',
     reportDownloadSuccessBanner: '.govuk-notification-banner--success',
     requestAnotherReportLink: 'Return to the report form',
     checkStatusButton: 'Check status'
@@ -26,6 +29,7 @@ const cattleDeathsSelectorsByEnv: Record<TestEnv, CattleDeathsSelectors> = {
   dev: {
     yearDropdown: '#year',
     downloadButton: 'Request report',
+    downloadAsExcelButton: 'Download as Excel (xlsx)',
     reportDownloadSuccessBanner: '.govuk-notification-banner--success',
     requestAnotherReportLink: 'Return to the report form',
     checkStatusButton: 'Check status'
@@ -33,6 +37,7 @@ const cattleDeathsSelectorsByEnv: Record<TestEnv, CattleDeathsSelectors> = {
   test: {
     yearDropdown: '#year',
     downloadButton: 'Request report',
+    downloadAsExcelButton: 'Download as Excel (xlsx)',
     reportDownloadSuccessBanner: '.govuk-notification-banner--success',
     requestAnotherReportLink: 'Return to the report form',
     checkStatusButton: 'Check status'
@@ -40,6 +45,7 @@ const cattleDeathsSelectorsByEnv: Record<TestEnv, CattleDeathsSelectors> = {
   'ext-test': {
     yearDropdown: '#year',
     downloadButton: 'Request report',
+    downloadAsExcelButton: 'Download as Excel (xlsx)',
     reportDownloadSuccessBanner: '.govuk-notification-banner--success',
     requestAnotherReportLink: 'Return to the report form',
     checkStatusButton: 'Check status'
