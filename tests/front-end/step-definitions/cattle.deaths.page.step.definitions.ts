@@ -26,14 +26,21 @@ export class CattleDeathsPageStepDefinitions {
   async INaviagteToCattleDeathsPage() {
     await this.cattleDeathsPage.goto('/')
     await this.homePage.dashboardTab.click()
+    await this.dashboardPage.gbStatsReports.click()
     await this.dashboardPage.getReport(REPORT_TITLES.GB_CATTLE_DEATHS).click()
   }
 
   async IDownloadTheReport() {
     await this.cattleDeathsPage.yearDropdown.selectOption('2025')
-    await this.cattleDeathsPage.monthDropdown.selectOption('January')
-    const downloadPromise = this.cattleDeathsPage.page.waitForEvent('download')
     await this.cattleDeathsPage.downloadButton.click()
+    const downloadPromise = this.cattleDeathsPage.page.waitForEvent(
+      'download',
+      { timeout: 30000 }
+    )
+    await this.cattleDeathsPage.downloadAsExcelButton.waitFor({
+      state: 'visible'
+    })
+    await this.cattleDeathsPage.downloadAsExcelButton.click()
     this.download = await downloadPromise
     this.downloadPath = path.join(
       os.tmpdir(),
@@ -43,14 +50,11 @@ export class CattleDeathsPageStepDefinitions {
   }
 
   async TheReportDownloadedSuccessfully() {
-    await expect(
-      this.cattleDeathsPage.reportDownloadSuccessBanner
-    ).toBeVisible()
     if (!this.downloadPath) {
       throw new Error('Download should be saved in IDownloadTheReport')
     }
     expect(fs.existsSync(this.downloadPath)).toBe(true)
-    expect(this.cattleDeathsPage.downloadButton).toBeDisabled()
+    await expect(this.cattleDeathsPage.downloadButton).toBeHidden()
     await this.cattleDeathsPage.requestAnotherReportLink.click()
     await expect(this.cattleDeathsPage.downloadButton).toBeEnabled()
   }
