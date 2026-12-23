@@ -33,14 +33,14 @@ export class CattleDeathsPageStepDefinitions {
   async IDownloadTheReport() {
     await this.cattleDeathsPage.yearDropdown.selectOption('2025')
     await this.cattleDeathsPage.downloadButton.click()
-    await this.cattleDeathsPage.downloadAsExcelButton.waitFor({
-      state: 'visible'
-    })
-    await this.cattleDeathsPage.downloadAsExcelButton.click()
     const downloadPromise = this.cattleDeathsPage.page.waitForEvent(
       'download',
       { timeout: 30000 }
     )
+    await this.cattleDeathsPage.downloadAsExcelButton.waitFor({
+      state: 'visible'
+    })
+    await this.cattleDeathsPage.downloadAsExcelButton.click()
     this.download = await downloadPromise
     this.downloadPath = path.join(
       os.tmpdir(),
