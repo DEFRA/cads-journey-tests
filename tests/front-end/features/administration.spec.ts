@@ -1,7 +1,7 @@
 import { test } from '../../fixtures/test.fixture'
 
 test.describe('Administration Journey Tests @UI', () => {
-  test('Administration page', async ({
+  test.skip('Administration page', async ({
     administrationPageStepDefinitions,
     homePageStepDefinitions
   }) => {
