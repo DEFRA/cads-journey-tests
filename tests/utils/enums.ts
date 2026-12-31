@@ -1,12 +1,12 @@
 export enum EndPoints {
   Health = '/health',
   Locations = '/api/v1/location?',
-  Generation = '/api/v1/systemadmin/generation',
-  GenerationScenarios = '/api/v1/systemadmin/generation/scenarios',
-  Upload = '/api/v1/test-support/files',
-  Promote = '/api/v1/systemadmin/promote/',
-  DBAdminCtsImport = '/api/v1/systemadmin/db-admin-cts-import',
-  GenerationDependencies = '/api/v1/systemadmin/generation/dependencies'
+  Generation = '/api/v1/cads/systemadmin/generation',
+  GenerationScenarios = '/api/v1/cads/systemadmin/generation/scenarios',
+  Upload = '/api/v1/cads/test-support/files',
+  Promote = '/api/v1/cads/systemadmin/promote/',
+  DBAdminCtsImport = '/api/v1/cads/systemadmin/dbadmin/cts-import',
+  GenerationDependencies = '/api/v1/cads/systemadmin/generation/dependencies'
 }
 
 export enum Queries {
