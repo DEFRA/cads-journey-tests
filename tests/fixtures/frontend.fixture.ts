@@ -13,8 +13,7 @@ import { CattleImportsPageStepDefinitions } from '../front-end/step-definitions/
 import { CattleImportsPage } from '../front-end/page-objects/cattle.imports.page'
 import { SignOutPageStepDefinitions } from '../front-end/step-definitions/sign.out.page.step.definitions'
 import { SignOutPage } from '../front-end/page-objects/sign.out.page'
-import { AdministrationPageStepDefinitions } from '../front-end/step-definitions/administration.page.step.definitions'
-import { AdministrationPage } from '../front-end/page-objects/administration.page'
+
 // Declare the types of your fixtures.
 type FrontendStepDefinitions = {
   homePageStepDefinitions: HomePageStepDefinitions
@@ -24,7 +23,6 @@ type FrontendStepDefinitions = {
   cattleRegistrationsPageStepDefinitions: CattleRegistrationsPageStepDefinitions
   cattleDeathsPageStepDefinitions: CattleDeathsPageStepDefinitions
   cattleImportsPageStepDefinitions: CattleImportsPageStepDefinitions
-  administrationPageStepDefinitions: AdministrationPageStepDefinitions
 }
 // Extend base test by providing "todoPage" and "settingsPage".
 // This new "test" can be used in multiple test files, and each of them will get the fixtures.
@@ -79,10 +77,5 @@ export const frontendTests = base.extend<FrontendStepDefinitions>({
         new DashboardPage(page)
       )
     await use(cattleImportsPageStepDefinitions)
-  },
-  administrationPageStepDefinitions: async ({ page }, use) => {
-    const administrationPageStepDefinitions =
-      new AdministrationPageStepDefinitions(new AdministrationPage(page))
-    await use(administrationPageStepDefinitions)
   }
 })

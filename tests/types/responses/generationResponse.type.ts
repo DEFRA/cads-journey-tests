@@ -3,4 +3,5 @@ export type GenerationResponse = {
   groupKey: string
   content: string
   businessKeys: number[]
+  insertedBusinessKeys: number[]
 }

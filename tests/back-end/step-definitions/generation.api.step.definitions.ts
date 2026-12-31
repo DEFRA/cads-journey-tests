@@ -12,6 +12,7 @@ import { getCadsExternalBucket } from '../../utils/aws'
 export class GenerationApiStepDefinitions {
   private readonly cadsDataService: CadsDataService
   private response?: GenerationResponse
+  private batchId?: number
 
   constructor(apiContext: APIRequestContext) {
     this.cadsDataService = new CadsDataService(apiContext)
@@ -58,11 +59,14 @@ export class GenerationApiStepDefinitions {
     return this.response!
   }
 
+  async getRequestToGenerationDependenciesEndpoint() {}
+
   async verifyResponse() {
     expect(this.response?.fileName).toBeDefined()
     expect(this.response?.groupKey).toBeDefined()
     expect(this.response?.content).toBeDefined()
     expect(this.response?.businessKeys).toBeDefined()
+    expect(this.response?.insertedBusinessKeys).toBeDefined()
   }
 
   async generateCSVFile() {
@@ -74,5 +78,10 @@ export class GenerationApiStepDefinitions {
       encoding: 'utf-8'
     })
     console.log(`CSV created: ${outputPath}`)
+  }
+
+  async getBatchId() {
+    this.batchId = Math.floor(Math.random() * 99999) + 1
+    return this.batchId
   }
 }

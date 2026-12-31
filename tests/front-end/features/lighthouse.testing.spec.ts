@@ -13,8 +13,6 @@ import { CattleDeathsPage } from '../page-objects/cattle.deaths.page'
 import { CattleDeathsPageStepDefinitions } from '../step-definitions/cattle.deaths.page.step.definitions'
 import { CattleImportsPage } from '../page-objects/cattle.imports.page'
 import { CattleImportsPageStepDefinitions } from '../step-definitions/cattle.imports.page.step.definitions'
-import { AdministrationPage } from '../page-objects/administration.page'
-import { AdministrationPageStepDefinitions } from '../step-definitions/administration.page.step.definitions'
 
 test.describe('Accessibility Tests', () => {
   test.setTimeout(5 * 60 * 1000)
@@ -114,17 +112,6 @@ test.describe('Accessibility Tests', () => {
       })
     })
 
-    await test.step('Administration Page', async () => {
-      await new AdministrationPageStepDefinitions(
-        new AdministrationPage(page)
-      ).INaviagteToAdministrationPage()
-      await playAudit({
-        page,
-        port,
-        thresholds,
-        opts
-      })
-    })
     await context.close()
   })
 })

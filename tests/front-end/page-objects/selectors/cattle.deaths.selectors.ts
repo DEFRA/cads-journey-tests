@@ -2,47 +2,53 @@ import type { TestEnv } from '../../../../configs/env'
 
 type CattleDeathsSelectors = {
   yearDropdown: string
-  monthDropdown: string
   downloadButton: string
+  downloadAsExcelButton: string
   reportDownloadSuccessBanner: string
   requestAnotherReportLink: string
+  checkStatusButton: string
 }
 
 const cattleDeathsSelectorsByEnv: Record<TestEnv, CattleDeathsSelectors> = {
   docker: {
     yearDropdown: '#year',
-    monthDropdown: '#month',
-    downloadButton: 'Download',
+    downloadButton: 'Request report',
+    downloadAsExcelButton: 'Download as Excel (xlsx)',
     reportDownloadSuccessBanner: '.govuk-notification-banner--success',
-    requestAnotherReportLink: '.govuk-notification-banner__link'
+    requestAnotherReportLink: 'Return to the report form',
+    checkStatusButton: 'Check status'
   },
   local: {
     yearDropdown: '#year',
-    monthDropdown: '#month',
-    downloadButton: 'Download',
+    downloadButton: 'Request report',
+    downloadAsExcelButton: 'Download as Excel (xlsx)',
     reportDownloadSuccessBanner: '.govuk-notification-banner--success',
-    requestAnotherReportLink: '.govuk-notification-banner__link'
+    requestAnotherReportLink: 'Return to the report form',
+    checkStatusButton: 'Check status'
   },
   dev: {
     yearDropdown: '#year',
-    monthDropdown: '#month',
-    downloadButton: 'Download',
+    downloadButton: 'Request report',
+    downloadAsExcelButton: 'Download as Excel (xlsx)',
     reportDownloadSuccessBanner: '.govuk-notification-banner--success',
-    requestAnotherReportLink: '.govuk-notification-banner__link'
+    requestAnotherReportLink: 'Return to the report form',
+    checkStatusButton: 'Check status'
   },
   test: {
     yearDropdown: '#year',
-    monthDropdown: '#month',
-    downloadButton: 'Download',
+    downloadButton: 'Request report',
+    downloadAsExcelButton: 'Download as Excel (xlsx)',
     reportDownloadSuccessBanner: '.govuk-notification-banner--success',
-    requestAnotherReportLink: '.govuk-notification-banner__link'
+    requestAnotherReportLink: 'Return to the report form',
+    checkStatusButton: 'Check status'
   },
   'ext-test': {
     yearDropdown: '#year',
-    monthDropdown: '#month',
-    downloadButton: 'Download',
+    downloadButton: 'Request report',
+    downloadAsExcelButton: 'Download as Excel (xlsx)',
     reportDownloadSuccessBanner: '.govuk-notification-banner--success',
-    requestAnotherReportLink: '.govuk-notification-banner__link'
+    requestAnotherReportLink: 'Return to the report form',
+    checkStatusButton: 'Check status'
   }
 }
 

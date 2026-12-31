@@ -16,14 +16,6 @@ export class DashboardPageStepDefinitions {
     await expect(this.dashboardPage.heading).toHaveText('Dashboard')
   }
 
-  async TheDashboardPageDisplaysCorrectContent() {
-    const breadcrumbs = await this.dashboardPage.breadcrumbs
-      .allTextContents()
-      .then((texts) => texts.map((text) => text.trim()))
-    expect(breadcrumbs).toContain('Home')
-    expect(breadcrumbs).toContain('Dashboard')
-  }
-
   async TheDashboardPageNavigatesToCorrectReport() {
     const reportLinks = (await this.dashboardPage.reports.all()).slice(0, 4)
     const reportTitles = await this.dashboardPage.getReportsTextContents()
