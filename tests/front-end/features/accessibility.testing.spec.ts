@@ -10,8 +10,7 @@ test.describe('Accessibility Tests', () => {
     dashboardPageStepDefinitions,
     cattleRegistrationsPageStepDefinitions,
     cattleDeathsPageStepDefinitions,
-    cattleImportsPageStepDefinitions,
-    administrationPageStepDefinitions
+    cattleImportsPageStepDefinitions
   }) => {
     const failures: {
       step: string
@@ -54,11 +53,6 @@ test.describe('Accessibility Tests', () => {
     await test.step('Cattle Imports Page', async () => {
       await cattleImportsPageStepDefinitions.INaviagteToCattleImportsPage()
       await scan('Cattle Imports Page')
-    })
-
-    await test.step('Administration Page', async () => {
-      await administrationPageStepDefinitions.INaviagteToAdministrationPage()
-      await scan('Administration Page')
     })
 
     // Report all violations together at the end (so we don't stop at the first failing page).

@@ -1,6 +1,6 @@
 export enum EndPoints {
   Health = '/health',
-  Locations = '/api/v1/bovine/location?',
+  Locations = '/api/v1/bovine/locations?',
   Generation = '/api/v1/cads/systemadmin/generation',
   GenerationScenarios = '/api/v1/cads/systemadmin/generation/scenarios',
   Upload = '/api/v1/cads/test-support/files',
